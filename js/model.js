@@ -334,13 +334,6 @@ async function initGallery() {
 // ---------- Videos ----------
 let curVideo = 0;
 
-// Accepts a YouTube ID or a youtube.com / youtu.be link
-function youtubeId(v) {
-  if (!v) return '';
-  const m = String(v).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);
-  return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : '');
-}
-
 function selectVideo(i, autoplay) {
   const vids = VIDEOS[key] || [];
   const v = vids[i];

@@ -57,24 +57,10 @@ showGallery('su7');
 
 // ---- Road tests section: one video per model + written road-test articles ----
 const ROAD_ORDER = ['su7', 'skynomad', 'su7ultra', 'visiongt'];
-const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
 const roadGrid = document.getElementById('roadGrid');
 if (roadGrid) {
-  const picks = ROAD_ORDER.filter(k => (VIDEOS[k] || []).length).map(k => ({k, i: 0, v: VIDEOS[k][0]}));
-  roadGrid.innerHTML = picks.map(({k, i, v}) => `
-    <a class="road-card" href="model.html?model=${k}&video=${i}">
-      <span class="road-thumb">
-        <span class="slot" data-road="${k}:${i}"></span>
-        <span class="road-play">${PLAY}</span>
-        <span class="road-dur">${esc(v.duration)}</span>
-      </span>
-      <span class="road-model">${esc(MODELS[k].name)}</span>
-      <span class="road-name">${esc(v.title)}</span>
-    </a>`).join('');
-  mockupsLoaded.then(() => roadGrid.querySelectorAll('[data-road]').forEach(s => {
-    const [k, i] = s.dataset.road.split(':');
-    fillSlot(s, VIDEOS[k][+i].poster);
-  }));
+  roadGrid.innerHTML = ROAD_ORDER.filter(k => (VIDEOS[k] || []).length).map(k => roadCard(k, 0)).join('');
+  paintImages(roadGrid);
 
   const written = NEWS.filter(n => n.category === 'מבחני דרכים').sort((a, b) => b.date.localeCompare(a.date));
   document.getElementById('roadArticles').innerHTML = written.length ? `

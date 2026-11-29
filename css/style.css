@@ -272,3 +272,31 @@ footer .logo-svg{height:28px}
   .road-grid{grid-template-columns:repeat(4,78%)}
   .logo-svg{height:26px}
 }
+/* Video card without a poster: plain background under the play button (no "image coming soon" text) */
+.road-thumb .ph{display:none}
+
+/* ---------- Full-screen video player ---------- */
+html.vlb-open{overflow:hidden}
+.vlb{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:#fff}
+.vlb[open]{display:flex;flex-direction:column}
+.vlb::backdrop{background:#000}
+.vlb-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:#0f1215;border-bottom:1px solid #1f2429}
+.vlb-meta{display:grid;min-width:0}
+.vlb-meta span{color:#aab3bd;font-size:13px;direction:rtl}
+.vlb-meta b{font-size:clamp(15px,1.8vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vlb-actions{flex:none;display:flex;align-items:center;gap:10px}
+.vlb-yt{font-size:14px;font-weight:500;color:#c9d0d8;padding:8px 12px;border-radius:8px;border:1px solid #2a3036}
+.vlb-yt:hover{color:#fff;border-color:#4a525a}
+.vlb-close{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--orange);border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+.vlb-close:hover{background:#e65f00}
+.vlb-close svg{width:18px;height:18px}
+.vlb-stage{flex:1;min-height:0;display:grid;place-items:center}
+.vlb-frame{width:min(100vw, calc((100dvh - 66px) * 16 / 9));aspect-ratio:16/9;background:#000}
+.vlb-frame iframe,.vlb-frame video{display:block;width:100%;height:100%;border:0}
+.vlb-soon{height:100%;display:grid;place-items:center;color:#aab3bd;font-size:18px}
+@media (max-width:640px){
+  .vlb-bar{padding:10px 14px}
+  .vlb-yt{display:none}
+  .vlb-close span{display:none}
+  .vlb-close{padding:9px}
+}

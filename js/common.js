@@ -74,12 +74,79 @@ async function paintImages(root) {
     const item = kind === 'model' ? MODELS[key].thumb : (NEWS.find(n => n.id === key) || {}).image;
     fillSlot(s, item);
   });
+  // road-test video posters (needs models-data.js)
+  root.querySelectorAll('.slot[data-road]').forEach(s => {
+    const [k, i] = s.dataset.road.split(':');
+    fillSlot(s, ((VIDEOS[k] || [])[+i] || {}).poster || null);
+  });
+}
+
+// ---- Road-test video card (homepage + news page; needs models-data.js) ----
+const ROAD_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+function roadCard(k, i, showModel = true) {
+  const v = VIDEOS[k][i];
+  return `
+    <a class="road-card" data-k="${k}" data-i="${i}" href="model.html?model=${k}&video=${i}">
+      <span class="road-thumb">
+        <span class="slot" data-road="${k}:${i}"></span>
+        <span class="road-play">${ROAD_PLAY}</span>
+        <span class="road-dur">${esc(v.duration)}</span>
+      </span>
+      ${showModel ? `<span class="road-model">${esc(MODELS[k].name)}</span>` : `<span class="road-model">${esc(v.source)}</span>`}
+      <span class="road-name">${esc(v.title)}</span>
+    </a>`;
 }
 
 // ---- Models dropdown: highlight the model page we're on ----
 if (/model\.html$/.test(location.pathname)) {
   const cur = new URLSearchParams(location.search).get('model');
   document.querySelectorAll('.submenu a[data-model]').forEach(a => a.classList.toggle('current', a.dataset.model === cur));
+}
+
+// Accepts a YouTube ID or a youtube.com / youtu.be link
+function youtubeId(v) {
+  if (!v) return '';
+  const m = String(v).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : '');
+}
+
+// ---- Full-screen video player (100% width; close button, Esc or click outside closes) ----
+function openVideo(k, i) {
+  const v = (VIDEOS[k] || [])[i];
+  if (!v) return;
+  const yt = youtubeId(v.youtube);
+  let dlg = document.getElementById('vlb');
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.id = 'vlb';
+    dlg.className = 'vlb';
+    document.body.appendChild(dlg);
+    dlg.addEventListener('close', () => {             // stop playback + restore page scroll
+      dlg.innerHTML = '';
+      document.documentElement.classList.remove('vlb-open');
+    });
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('vlb-stage')) dlg.close(); });
+  }
+  const player = yt
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1" title="${esc(v.title)}"
+         allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    : v.mp4
+      ? `<video src="${esc(v.mp4)}" controls autoplay playsinline></video>`
+      : `<div class="vlb-soon">הסרטון יתווסף בקרוב</div>`;
+  dlg.setAttribute('aria-label', 'וידאו: ' + v.title);
+  dlg.innerHTML = `
+    <div class="vlb-bar">
+      <div class="vlb-meta"><span>${esc(MODELS[k].name)} · ${esc(v.source)} · ${esc(v.duration)}</span><b>${esc(v.title)}</b></div>
+      <div class="vlb-actions">
+        ${yt ? `<a class="vlb-yt" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">צפייה ב-YouTube</a>` : ''}
+        <button class="vlb-close" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>סגירה</span></button>
+      </div>
+    </div>
+    <div class="vlb-stage"><div class="vlb-frame">${player}</div></div>`;
+  dlg.querySelector('.vlb-close').onclick = () => dlg.close();
+  document.documentElement.classList.add('vlb-open');
+  dlg.showModal();
+  dlg.querySelector('.vlb-close').focus();
 }
 
 // ---- Mobile menu ----

@@ -64,7 +64,22 @@ function section(key, items, total, showAllBtn) {
       ${showAllBtn ? `<button class="more" data-model="${key}">לכל כתבות ${esc(shortName(key))} ${ARROW}</button>` : ''}
     </div>
     <div class="ngrid">${items.map(newsCard).join('')}</div>
+    ${roadStrip(key)}
   </section>`;
+}
+
+// Road-test videos of a model, shown under its articles
+function roadStrip(key) {
+  const vids = VIDEOS[key] || [];
+  if (!vids.length) return '';
+  return `
+    <div class="mroad">
+      <div class="mroad-head">
+        <h3><span class="mroad-icon">${ROAD_PLAY}</span>מבחני דרכים — ${esc(shortName(key))}</h3>
+        <a class="more" href="model.html?model=${key}&video=0">לכל הסרטונים בעמוד הדגם ${ARROW}</a>
+      </div>
+      <div class="mroad-grid">${vids.map((_, i) => roadCard(key, i, false)).join('')}</div>
+    </div>`;
 }
 
 // ---------- Render ----------
@@ -112,3 +127,11 @@ $('q').addEventListener('input', e => {
 // ---------- Init ----------
 renderTabs();
 render();
+
+// ---------- Road-test videos open full-screen ----------
+document.addEventListener('click', e => {
+  const card = e.target.closest('.mroad .road-card');
+  if (!card) return;
+  e.preventDefault();
+  openVideo(card.dataset.k, +card.dataset.i);
+});

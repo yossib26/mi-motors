@@ -36,25 +36,26 @@ const GALLERIES = {
 //   mp4:     a local file, e.g. 'videos/su7-range.mp4'
 //   neither  -> "video coming soon" placeholder
 //   poster:  image item (see common.js); null -> placeholder
-// DUMMY: titles/durations are placeholders and no real video is linked yet.
+// DUMMY: titles/durations are placeholders. All entries currently point to the same demo video
+// ("Xiaomi SU7 2026 Review", Inside China Auto) — replace each with the model's own video.
 const VIDEOS = {
   su7: [
-    {title:'מבחן טווח: 812 ק״מ בטעינה אחת', source:'מבחן דרכים', duration:'18:24', youtube:'', poster:{s:'A', x:677, y:1218, w:312, h:152}},
-    {title:'SU7 Max: מבחן תאוצה 0-100 קמ״ש', source:'מבחן ביצועים', duration:'6:12', youtube:'', poster:{s:'A', x:355, y:855, w:634, h:349}},
-    {title:'סיור בתא הנוסעים ובמערכת HyperOS', source:'סקירה', duration:'9:47', youtube:'', poster:{s:'A', x:35, y:1045, w:307, h:325}}
+    {title:'מבחן טווח: 812 ק״מ בטעינה אחת', source:'מבחן דרכים', duration:'18:24', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'A', x:677, y:1218, w:312, h:152}},
+    {title:'SU7 Max: מבחן תאוצה 0-100 קמ״ש', source:'מבחן ביצועים', duration:'6:12', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'A', x:355, y:855, w:634, h:349}},
+    {title:'סיור בתא הנוסעים ובמערכת HyperOS', source:'סקירה', duration:'9:47', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'A', x:35, y:1045, w:307, h:325}}
   ],
   su7ultra: [
-    {title:'SU7 Ultra במסלול: הקפה מלאה מנקודת מבט הנהג', source:'מבחן מסלול', duration:'8:30', youtube:'', poster:{s:'A', x:318, y:670, w:186, h:76, fit:'contain', bg:'#fff'}},
-    {title:'מבחן בלימה: בלמי קרמיקה-פחמן', source:'מבחן ביצועים', duration:'5:05', youtube:'', poster:null}
+    {title:'SU7 Ultra במסלול: הקפה מלאה מנקודת מבט הנהג', source:'מבחן מסלול', duration:'8:30', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'A', x:318, y:670, w:186, h:76, fit:'contain', bg:'#fff'}},
+    {title:'מבחן בלימה: בלמי קרמיקה-פחמן', source:'מבחן ביצועים', duration:'5:05', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:null}
   ],
   skynomad: [
-    {title:'מבחן שטח: N90 Max בדרכי העפר של הנגב', source:'מבחן דרכים', duration:'14:02', youtube:'', poster:{s:'B', x:372, y:685, w:200, h:98}},
-    {title:'סוף שבוע של קמפינג עם אוהל הגג', source:'מבחן דרכים', duration:'11:18', youtube:'', poster:{s:'B', x:455, y:625, w:170, h:165}},
-    {title:'SkyNomad בכביש המהיר: נוחות ושקט', source:'מבחן דרכים', duration:'7:40', youtube:'', poster:{s:'B', x:358, y:615, w:309, h:177}}
+    {title:'מבחן שטח: N90 Max בדרכי העפר של הנגב', source:'מבחן דרכים', duration:'14:02', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'B', x:372, y:685, w:200, h:98}},
+    {title:'סוף שבוע של קמפינג עם אוהל הגג', source:'מבחן דרכים', duration:'11:18', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'B', x:455, y:625, w:170, h:165}},
+    {title:'SkyNomad בכביש המהיר: נוחות ושקט', source:'מבחן דרכים', duration:'7:40', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'B', x:358, y:615, w:309, h:177}}
   ],
   visiongt: [
-    {title:'מאחורי הקלעים: Vision GT במנהרת הרוח', source:'מאחורי הקלעים', duration:'6:55', youtube:'', poster:{s:'A', x:180, y:265, w:260, h:150}},
-    {title:'Vision GT: החשיפה הרשמית', source:'השקה', duration:'3:20', youtube:'', poster:{s:'B', x:170, y:228, w:690, h:192, fit:'contain', bg:'linear-gradient(180deg,#bcd2e6,#dbe6f0 60%,#cddbe7)'}}
+    {title:'מאחורי הקלעים: Vision GT במנהרת הרוח', source:'מאחורי הקלעים', duration:'6:55', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'A', x:180, y:265, w:260, h:150}},
+    {title:'Vision GT: החשיפה הרשמית', source:'השקה', duration:'3:20', youtube:'https://www.youtube.com/watch?v=cnQzGfKlZoU', poster:{s:'B', x:170, y:228, w:690, h:192, fit:'contain', bg:'linear-gradient(180deg,#bcd2e6,#dbe6f0 60%,#cddbe7)'}}
   ]
 };
 
