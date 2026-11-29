@@ -33,7 +33,9 @@ function setModel(model) {
   model === 'all' ? url.searchParams.delete('model') : url.searchParams.set('model', model);
   history.replaceState(null, '', url);
   $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.model === model));
-  $('tabs').querySelector('[aria-selected=true]').scrollIntoView({block: 'nearest', inline: 'nearest'});
+  const tabsEl = $('tabs'), b = tabsEl.querySelector('[aria-selected=true]');
+  const tr = tabsEl.getBoundingClientRect(), br = b.getBoundingClientRect();
+  tabsEl.scrollBy({left: (br.left + br.width / 2) - (tr.left + tr.width / 2), behavior: 'smooth'});
   render();
   window.scrollTo({top: 0, behavior: 'smooth'});
 }

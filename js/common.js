@@ -111,6 +111,17 @@ function youtubeId(v) {
 }
 
 // ---- Full-screen video player (100% width; close button, Esc or click outside closes) ----
+// Removing the player element is what stops playback, so it runs directly on close (not only via the 'close' event).
+function cleanupVideo() {
+  const dlg = document.getElementById('vlb');
+  if (dlg) dlg.innerHTML = '';
+  document.documentElement.classList.remove('vlb-open');
+}
+function closeVideo() {
+  const dlg = document.getElementById('vlb');
+  cleanupVideo();
+  if (dlg && dlg.open) dlg.close();
+}
 function openVideo(k, i) {
   const v = (VIDEOS[k] || [])[i];
   if (!v) return;
@@ -121,11 +132,8 @@ function openVideo(k, i) {
     dlg.id = 'vlb';
     dlg.className = 'vlb';
     document.body.appendChild(dlg);
-    dlg.addEventListener('close', () => {             // stop playback + restore page scroll
-      dlg.innerHTML = '';
-      document.documentElement.classList.remove('vlb-open');
-    });
-    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('vlb-stage')) dlg.close(); });
+    dlg.addEventListener('close', cleanupVideo);      // Esc (native) still cleans up
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('vlb-stage')) closeVideo(); });
   }
   const player = yt
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1" title="${esc(v.title)}"
@@ -143,7 +151,7 @@ function openVideo(k, i) {
       </div>
     </div>
     <div class="vlb-stage"><div class="vlb-frame">${player}</div></div>`;
-  dlg.querySelector('.vlb-close').onclick = () => dlg.close();
+  dlg.querySelector('.vlb-close').onclick = closeVideo;
   document.documentElement.classList.add('vlb-open');
   dlg.showModal();
   dlg.querySelector('.vlb-close').focus();

@@ -300,3 +300,13 @@ html.vlb-open{overflow:hidden}
   .vlb-close span{display:none}
   .vlb-close{padding:9px}
 }
+
+/* iOS Safari zooms into inputs with font-size < 16px — keep form fields at 16px on phones */
+@media (max-width:640px){
+  input,select,textarea{font-size:16px!important}
+}
+/* Homepage gallery caption on phones: description above, full-width button below */
+@media (max-width:640px){
+  .gallery-cap{flex-direction:column;align-items:stretch;gap:12px}
+  .gallery-cap .btn{justify-content:center;white-space:nowrap}
+}
