@@ -1,0 +1,79 @@
+/* ---------- Article page (loaded after style.css + news.css) ---------- */
+
+/* Title area */
+.art-top{padding-block:40px 32px;background:linear-gradient(180deg,#e7eff8,#f6f9fc)}
+.art-top .crumbs{flex-wrap:wrap}
+.art-top .tags{margin-bottom:14px}
+.art-top a.tag:hover{background:#ffe2cf}
+.art-top h1{margin:0;max-width:900px;font-size:clamp(28px,4vw,44px);line-height:1.2;font-weight:800}
+.art-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;color:var(--muted);font-size:15px}
+.share{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink)}
+.share:hover{border-color:var(--orange);color:var(--orange)}
+.share svg{width:16px;height:16px}
+
+/* Layout */
+.art-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;padding-block:40px 64px;align-items:start}
+
+/* Article content */
+.art-hero{aspect-ratio:16/9;border-radius:16px}
+.art-body{max-width:720px;margin-top:32px}
+.art-body p{margin:0 0 18px;font-size:18px;line-height:1.85;color:#2a3038}
+.art-body .lead{font-size:21px;line-height:1.7;font-weight:500;color:var(--ink)}
+.art-body h2{margin:36px 0 14px;font-size:24px}
+.art-body ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:10px}
+.art-body li{position:relative;padding-inline-start:26px;font-size:17px;line-height:1.6}
+.art-body li::before{content:"";position:absolute;inset-inline-start:4px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.art-body blockquote{margin:32px 0;padding:22px 26px;border-inline-start:4px solid var(--orange);background:var(--soft);border-radius:0 12px 12px 0}
+.art-body blockquote p{margin:0 0 10px;font-size:21px;font-weight:500;line-height:1.6;color:var(--ink)}
+.art-body cite{font-style:normal;color:var(--muted);font-size:15px}
+
+.art-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.btn-light-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
+
+/* Previous / next */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.pager-link{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.pager-link:hover{border-color:var(--orange);box-shadow:0 8px 24px rgba(20,30,50,.06)}
+.pager-link.prev{text-align:left}
+.pager-label{font-size:13px;color:var(--orange);font-weight:700}
+.pager-title{font-weight:500;line-height:1.45}
+
+/* Sidebar */
+.art-side{position:sticky;top:88px;display:grid;gap:24px}
+.side-box{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.side-box h3{margin:0 0 2px;font-size:17px}
+.side-item{display:flex;gap:12px;align-items:flex-start}
+.side-item:hover .side-title{color:var(--orange)}
+.side-thumb{width:92px;aspect-ratio:16/11;flex:none;border-radius:8px}
+.side-title{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;font-weight:500;line-height:1.45;transition:color .15s}
+.side-item time{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.side-box .more{margin:0;justify-self:start;padding:4px 0}
+
+/* More articles */
+.more-news{background:var(--soft);padding-block:56px 72px}
+.more-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.more-head h2{margin:0;font-size:clamp(22px,2.6vw,30px)}
+
+/* Not found */
+.art-missing{padding-block:96px;text-align:center;display:grid;justify-items:center;gap:6px}
+.art-missing h1{margin:0;font-size:36px}
+.art-missing p{color:var(--muted);margin:0 0 18px}
+
+/* Responsive */
+@media (max-width:960px){
+  .art-layout{grid-template-columns:1fr;gap:40px}
+  .art-side{position:static;grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .art-top{padding-block:28px 24px}
+  .share{margin-inline-start:0}
+  .art-layout{padding-block:24px 48px}
+  .art-hero{border-radius:12px}
+  .art-body p{font-size:17px}
+  .art-body .lead{font-size:19px}
+  .art-side{grid-template-columns:1fr}
+  .pager{grid-template-columns:1fr}
+  .pager-link.prev{text-align:right}
+  .more-head .more,.side-box .more{font-size:15px;gap:8px;white-space:nowrap}
+  .more-head .more svg,.side-box .more svg{width:16px;height:16px}
+}

@@ -1,0 +1,14 @@
+# OS / editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+
+# Local test pages
+_test*.html
+_measure*.html
+
+# Dependencies / builds (if added later)
+node_modules/
+dist/

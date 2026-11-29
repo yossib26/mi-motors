@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mi-motors | בחירת לוגו</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#ff6900;--ink:#111418;--muted:#5b636e;--line:#e6e9ee;--soft:#f3f6fa}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Heebo",system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.5}
+  .wrap{max-width:1200px;margin-inline:auto;padding-inline:24px}
+  header.top{background:#fff;border-bottom:1px solid var(--line);padding-block:36px 28px}
+  header.top h1{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800}
+  header.top p{margin:8px 0 0;color:var(--muted);font-size:17px;max-width:760px}
+  .domain{display:inline-block;direction:ltr;font-weight:700;color:var(--orange)}
+  main{padding-block:32px 120px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+
+  .card{background:#fff;border:2px solid transparent;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+  .card.chosen{border-color:var(--orange);box-shadow:0 16px 40px rgba(255,105,0,.15)}
+  .card-head{display:flex;align-items:flex-start;gap:14px;padding:22px 24px 6px}
+  .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+  .card.chosen .num{background:var(--orange)}
+  .card-head h2{margin:0;font-size:21px}
+  .card-head p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+
+  /* Logo color tokens: every SVG uses var(--l-*) so one drawing serves both themes */
+  .on-light{--l-ink:#111418;--l-sub:#5b636e;--l-acc:#ff6900;--l-tile:#111418;--l-on:#ffffff}
+  .on-dark{--l-ink:#ffffff;--l-sub:#aab3bd;--l-acc:#ff7a1a;--l-tile:#262c33;--l-on:#ffffff}
+
+  .stage{display:grid;place-items:center;padding:34px 24px;min-height:150px}
+  .stage.on-light{background:#fff}
+  .stage.on-dark{background:#0f1215}
+  .stage svg.lockup{height:62px;width:auto;max-width:100%}
+  .stage.on-dark svg.lockup{height:52px}
+  .previews{display:grid;grid-template-columns:1fr 1fr}
+
+  .mock{margin:0 24px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .mock-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px;padding:0 18px;background:#fff}
+  .mock-bar svg.lockup{height:30px;width:auto}
+  .mock-menu{display:flex;gap:16px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+  .label{font-size:12.5px;color:var(--muted);font-weight:500;margin:18px 24px 8px}
+
+  .icons{display:flex;align-items:flex-end;gap:18px;padding:0 24px}
+  .icon-box{display:grid;justify-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
+  .icon-box svg{display:block}
+  .tab{display:flex;align-items:center;gap:8px;background:#dfe3e8;border-radius:10px 10px 0 0;padding:7px 12px;font-size:12.5px;color:var(--ink);direction:ltr}
+
+  .actions{display:flex;flex-wrap:wrap;gap:8px;padding:20px 24px 24px;margin-top:auto}
+  .btn{font:inherit;font-size:14px;font-weight:700;border-radius:9px;padding:9px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .btn:hover{border-color:#c9cfd7}
+  .btn.choose{background:var(--ink);color:#fff;border-color:var(--ink);margin-inline-start:auto}
+  .card.chosen .btn.choose{background:var(--orange);border-color:var(--orange)}
+
+  .note{margin-top:28px;background:#fff;border-radius:14px;padding:18px 22px;color:var(--muted);font-size:14.5px}
+  .note b{color:var(--ink)}
+
+  .picked{position:fixed;inset-inline:0;bottom:0;z-index:10;background:var(--ink);color:#fff;padding:14px 24px;text-align:center;font-weight:500;transform:translateY(100%);transition:transform .25s}
+  .picked.show{transform:none}
+  .picked b{color:var(--orange)}
+
+  @media (max-width:900px){ .grid{grid-template-columns:1fr} }
+  @media (max-width:560px){
+    .wrap{padding-inline:16px}
+    .previews{grid-template-columns:1fr}
+    .mock-menu{display:none}
+    .btn.choose{margin-inline-start:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>בחירת לוגו ל-<span class="domain">mi-motors.co.il</span></h1>
+    <p>שש הצעות לוגו מקוריות. לכל הצעה מוצגים לוגו מלא על רקע בהיר וכהה, תצוגה בתוך כותרת האתר, וסמל קטן לאפליקציה וללשונית הדפדפן. סמנו את ההעדפה שלכם ושלחו לי את המספר.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="note">
+    <b>לתשומת לב:</b> אלה טיוטות. לפני שימוש סופי מומלץ להמיר את הטקסט בקבצי ה-SVG לקווים (Outlines) בתוכנת עיצוב, לבדוק זמינות של סימן מסחר ולוודא שהשם mi-motors והשימוש באותיות "mi" אינם מפרים סימן רשום.
+  </div>
+</main>
+
+<div class="picked" id="picked" role="status"></div>
+
+<script>
+const FONT = "Heebo, 'Segoe UI', Arial, sans-serif";
+const BOLT = 'M7 0 L0 10 H5 L4 18 L12 7 H7 Z';          // 12 x 18 lightning bolt
+let uid = 0;
+
+// Each logo: icon() -> square mark (for favicon / app icon), lockup() -> full logo.
+// Colors come from CSS variables (--l-ink, --l-sub, --l-acc, --l-tile, --l-on).
+const LOGOS = [
+  {
+    name: 'Velocity',
+    desc: 'שלושה פסים נטויים שמתמלאים כמו סוללה בטעינה — תנועה, מהירות וחשמל.',
+    icon: () => `
+      <rect width="40" height="40" rx="10" fill="var(--l-tile)"/>
+      <g transform="translate(9 0) skewX(-16)">
+        <rect x="6"  y="22" width="5.5" height="10" rx="1.5" fill="var(--l-acc)" opacity=".45"/>
+        <rect x="14" y="15" width="5.5" height="17" rx="1.5" fill="var(--l-acc)" opacity=".72"/>
+        <rect x="22" y="8"  width="5.5" height="24" rx="1.5" fill="var(--l-acc)"/>
+      </g>`,
+    lockup: () => `
+      <g transform="skewX(-16) translate(12 0)">
+        <rect x="0"  y="24" width="7" height="14" rx="2" fill="var(--l-acc)" opacity=".45"/>
+        <rect x="10" y="15" width="7" height="23" rx="2" fill="var(--l-acc)" opacity=".72"/>
+        <rect x="20" y="6"  width="7" height="32" rx="2" fill="var(--l-acc)"/>
+      </g>
+      <text x="40" y="37" font-family="${FONT}" font-size="34" letter-spacing="-0.5">
+        <tspan font-weight="800" fill="var(--l-ink)">mi</tspan><tspan font-weight="800" fill="var(--l-acc)">-</tspan><tspan font-weight="500" fill="var(--l-ink)">motors</tspan>
+      </text>`
+  },
+  {
+    name: 'Monoline M',
+    desc: 'אות M בקו רציף אחד, נקי וטכנולוגי, עם כיתוב באותיות גדולות ומרווחות.',
+    icon: () => `
+      <rect width="40" height="40" rx="11" fill="var(--l-tile)"/>
+      <path d="M11 29V12.5l9 9 9-9V29" fill="none" stroke="var(--l-acc)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+    lockup: () => `
+      <rect width="44" height="44" rx="12" fill="var(--l-tile)"/>
+      <path d="M12 32V13.5l10 10 10-10V32" fill="none" stroke="var(--l-acc)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="58" y="31" font-family="${FONT}" font-size="22" font-weight="700" letter-spacing="4.5">
+        <tspan fill="var(--l-acc)">MI</tspan><tspan fill="var(--l-ink)"> MOTORS</tspan>
+      </text>`
+  },
+  {
+    name: 'Open Road',
+    desc: 'כביש בפרספקטיבה עם קו הפרדה כתום — הדרך קדימה. כולל את הדומיין כחלק מהלוגו.',
+    icon: () => `
+      <rect width="40" height="40" rx="10" fill="var(--l-tile)"/>
+      <path d="M11 34 L17.5 8 M29 34 L22.5 8" stroke="var(--l-on)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M20 32 V10" stroke="var(--l-acc)" stroke-width="2.6" stroke-dasharray="4.5 3.5" fill="none"/>`,
+    lockup: () => `
+      <rect width="44" height="44" rx="11" fill="var(--l-tile)"/>
+      <path d="M12 38 L19 8 M32 38 L25 8" stroke="var(--l-on)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M22 36 V10" stroke="var(--l-acc)" stroke-width="2.8" stroke-dasharray="5 4" fill="none"/>
+      <text x="56" y="31" font-family="${FONT}" font-size="30" letter-spacing="-0.3">
+        <tspan font-weight="800" fill="var(--l-ink)">mi</tspan><tspan font-weight="400" fill="var(--l-ink)"> motors</tspan><tspan font-size="15" font-weight="500" fill="var(--l-acc)">.co.il</tspan>
+      </text>`
+  },
+  {
+    name: 'Charge',
+    desc: 'הנקודה של האות i הופכת לברק כתום — רמז עדין לרכב חשמלי, בלי סמל נפרד.',
+    icon: () => `
+      <rect width="40" height="40" rx="10" fill="var(--l-tile)"/>
+      <text x="17" y="30" text-anchor="middle" font-family="${FONT}" font-size="25" font-weight="800" fill="var(--l-on)">m</text>
+      <path d="${BOLT}" transform="translate(27 6) scale(.62)" fill="var(--l-acc)"/>`,
+    lockup: () => `
+      <text class="charge-text" x="0" y="44" font-family="${FONT}" font-size="46" letter-spacing="-1">
+        <tspan font-weight="800" fill="var(--l-ink)">m&#305;</tspan><tspan font-weight="300" fill="var(--l-sub)">motors</tspan>
+      </text>
+      <path class="charge-bolt" d="${BOLT}" fill="var(--l-acc)"/>`,
+    // place the bolt over the dotless i (character index 1)
+    after: svg => {
+      const t = svg.querySelector('.charge-text'), b = svg.querySelector('.charge-bolt');
+      if (!t || !b) return;
+      const e = t.getExtentOfChar(1), fs = 46, s = 0.95;
+      const cx = e.x + e.width / 2 + 0.6, bottom = 44 - fs * 0.53 - 1.5;   // sits just above the x-height
+      b.setAttribute('transform', `translate(${(cx - 6 * s).toFixed(1)} ${(bottom - 18 * s).toFixed(1)}) scale(${s})`);
+    }
+  },
+  {
+    name: 'עברית',
+    desc: 'לוגו בעברית לקהל המקומי, עם קו כביש מתעקל והדומיין באנגלית מתחת.',
+    icon: () => `
+      <circle cx="20" cy="20" r="20" fill="var(--l-acc)"/>
+      <text x="20" y="21" text-anchor="middle" dominant-baseline="central" font-family="${FONT}" font-size="25" font-weight="800" fill="#fff" style="direction:rtl">מ</text>`,
+    lockup: () => `
+      <text x="110" y="34" text-anchor="middle" font-family="${FONT}" font-size="38" font-weight="800" style="direction:rtl;unicode-bidi:embed">
+        <tspan fill="var(--l-acc)">מי</tspan><tspan fill="var(--l-ink)"> מוטורס</tspan>
+      </text>
+      <path d="M22 46 C 70 38, 150 54, 198 44" stroke="var(--l-acc)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <text x="110" y="66" text-anchor="middle" font-family="${FONT}" font-size="12.5" font-weight="500" letter-spacing="3" fill="var(--l-sub)" style="direction:ltr">MI-MOTORS.CO.IL</text>`
+  },
+  {
+    name: 'Emblem',
+    desc: 'סמל עגול בסגנון רכב, עם כיתוב היקפי. מתאים לחותמות, לשילוט ולמדבקות.',
+    icon: () => `
+      <circle cx="20" cy="20" r="20" fill="var(--l-tile)"/>
+      <circle cx="20" cy="20" r="15.5" fill="none" stroke="var(--l-acc)" stroke-width="1.6"/>
+      <text x="20" y="21" text-anchor="middle" dominant-baseline="central" font-family="${FONT}" font-size="13" font-weight="800" fill="var(--l-on)" letter-spacing=".5">MI</text>`,
+    lockup: () => {
+      const id = 'ring' + (++uid);
+      return `
+      <g>
+        <circle cx="32" cy="32" r="32" fill="var(--l-tile)"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="var(--l-acc)" stroke-width="1.8"/>
+        <path id="${id}" d="M32 32 m-26.5 0 a26.5 26.5 0 1 1 53 0 a26.5 26.5 0 1 1 -53 0" fill="none"/>
+        <text font-family="${FONT}" font-size="6.6" font-weight="700" fill="var(--l-on)" letter-spacing="1.6" style="direction:ltr">
+          <textPath href="#${id}" startOffset="0" textLength="162" lengthAdjust="spacing">MI MOTORS • ELECTRIC • ISRAEL •</textPath>
+        </text>
+        <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="${FONT}" font-size="19" font-weight="800" fill="var(--l-on)">MI</text>
+      </g>
+      <text x="80" y="30" font-family="${FONT}" font-size="26" font-weight="800" fill="var(--l-ink)" letter-spacing="1">MI MOTORS</text>
+      <text x="81" y="50" font-family="${FONT}" font-size="11.5" font-weight="500" fill="var(--l-acc)" letter-spacing="3.2">ELECTRIC MOBILITY</text>`;
+    }
+  }
+];
+
+const svgTag = (cls, inner, vb = '0 0 40 40', extra = '') =>
+  `<svg class="${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" style="direction:ltr" ${extra}>${inner}</svg>`;
+
+function card(L, i) {
+  return `
+  <article class="card" data-i="${i}">
+    <div class="card-head">
+      <span class="num">${i + 1}</span>
+      <div><h2>${L.name}</h2><p>${L.desc}</p></div>
+    </div>
+    <div class="previews">
+      <div class="stage on-light">${svgTag('lockup', L.lockup(), '0 0 300 70')}</div>
+      <div class="stage on-dark">${svgTag('lockup', L.lockup(), '0 0 300 70')}</div>
+    </div>
+    <div class="label">בכותרת האתר</div>
+    <div class="mock on-light">
+      <div class="mock-bar">${svgTag('lockup', L.lockup(), '0 0 300 70')}<div class="mock-menu"><span>דגמים</span><span>חדשות</span><span>מבחני דרכים</span><span>צור קשר</span></div></div>
+    </div>
+    <div class="label">סמל — אפליקציה ולשונית דפדפן</div>
+    <div class="icons on-light">
+      <div class="icon-box">${svgTag('icon', L.icon(), '0 0 40 40', 'width="64" height="64"')}<span>64px</span></div>
+      <div class="icon-box">${svgTag('icon', L.icon(), '0 0 40 40', 'width="32" height="32"')}<span>32px</span></div>
+      <div class="icon-box"><div class="tab">${svgTag('icon', L.icon(), '0 0 40 40', 'width="16" height="16"')}mi-motors.co.il</div><span>לשונית</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-dl="light">SVG בהיר</button>
+      <button class="btn" data-dl="dark">SVG כהה</button>
+      <button class="btn" data-dl="icon">סמל SVG</button>
+      <button class="btn choose">בחירה</button>
+    </div>
+  </article>`;
+}
+
+// Fit each lockup's viewBox tightly around its drawing
+function fit(svg, pad = 2) {
+  const b = svg.getBBox();
+  svg.setAttribute('viewBox', `${(b.x - pad).toFixed(1)} ${(b.y - pad).toFixed(1)} ${(b.width + pad * 2).toFixed(1)} ${(b.height + pad * 2).toFixed(1)}`);
+}
+
+// Export: resolve CSS variables to real colors so the file stands alone
+function exportSvg(svg, themeEl, filename) {
+  const cs = getComputedStyle(themeEl);
+  let src = svg.outerHTML.replace(/var\(--(l-[\w-]+)\)/g, (_, v) => cs.getPropertyValue('--' + v).trim());
+  src = src.replace('<svg ', '<svg width="' + Math.round(svg.getBoundingClientRect().width * 4) + '" ')
+           .replace(/(<svg[^>]*>)/, '$1<style>@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&amp;display=swap");</style>');
+  const blob = new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + src], {type: 'image/svg+xml'});
+  const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(blob), download: filename});
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+const grid = document.getElementById('grid');
+grid.innerHTML = LOGOS.map(card).join('');
+
+document.fonts.ready.then(() => {
+  grid.querySelectorAll('.card').forEach(c => {
+    const L = LOGOS[+c.dataset.i];
+    c.querySelectorAll('svg.lockup').forEach(svg => { if (L.after) L.after(svg); fit(svg); });
+  });
+});
+
+// Downloads + choice
+let chosen = null;
+try { chosen = localStorage.getItem('mi-motors-logo'); } catch (e) {}
+function markChosen() {
+  grid.querySelectorAll('.card').forEach(c => {
+    const on = c.dataset.i === chosen;
+    c.classList.toggle('chosen', on);
+    c.querySelector('.choose').textContent = on ? 'נבחר ✓' : 'בחירה';
+  });
+  const p = document.getElementById('picked');
+  if (chosen !== null && LOGOS[+chosen]) {
+    p.innerHTML = `בחרת את <b>לוגו ${+chosen + 1} — ${LOGOS[+chosen].name}</b>. כתבו לי את המספר בצ׳אט ואחיל אותו באתר.`;
+    p.classList.add('show');
+  }
+}
+grid.addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const i = +c.dataset.i, slug = 'mi-motors-logo-' + (i + 1);
+  const dl = e.target.closest('[data-dl]');
+  if (dl) {
+    const kind = dl.dataset.dl;
+    if (kind === 'light') exportSvg(c.querySelector('.stage.on-light svg'), c.querySelector('.stage.on-light'), slug + '-light.svg');
+    if (kind === 'dark')  exportSvg(c.querySelector('.stage.on-dark svg'),  c.querySelector('.stage.on-dark'),  slug + '-dark.svg');
+    if (kind === 'icon')  exportSvg(c.querySelector('.icons svg'), c.querySelector('.icons'), slug + '-icon.svg');
+  }
+  if (e.target.closest('.choose')) {
+    chosen = String(i);
+    try { localStorage.setItem('mi-motors-logo', chosen); } catch (err) {}
+    markChosen();
+  }
+});
+markChosen();
+</script>
+</body>
+</html>
