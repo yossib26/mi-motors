@@ -21,6 +21,19 @@ All content is data-driven — edit these files, not the page code:
 > Note: current figures, prices, articles and videos are **placeholder (dummy) data**.
 > Images are temporary crops from the two mockup PNGs until real assets are added.
 
+## v2 — dark hi-tech design (`v2/`)
+A second version of the site with a modern dark design. It shares **all content, data and JS**
+with the main site (`../js/*.js`) and only adds:
+- `v2/css/v2.css` — theme layer loaded after the main CSS (dark glass UI, gradients, Space Grotesk / JetBrains Mono)
+- `v2/js/v2.js` — reveal-on-scroll, count-up stats, header on scroll
+- new homepage hero ("model viewer" screen + live stats), tech ticker, numbered sections, CTA band
+
+The v2 pages are **generated** from the main pages — after changing a main page, rebuild:
+```
+python v2/build_v2.py
+```
+Open at http://localhost:8000/v2/
+
 ## Run locally
 Any static server works, e.g.:
 ```

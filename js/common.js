@@ -4,9 +4,11 @@
 //   'images/su7/1.jpg'                       -> a real image file (preferred, once assets exist)
 //   {s:'A'|'B', x, y, w, h, fit?:'contain', bg?}  -> a crop from mockup A / B (temporary)
 //   null                                     -> "image coming soon" placeholder
+// Pages in a sub-folder (e.g. v2/) set window.ASSET_BASE = '../' before loading this file.
+const ASSET_BASE = window.ASSET_BASE || '';
 const SRC = {
-  A: 'Xiaomi Smart Cars Homepage Mockup.png',
-  B: 'Xiaomi Vision GT_ חוויית העתיד החכמה.png'
+  A: ASSET_BASE + 'Xiaomi Smart Cars Homepage Mockup.png',
+  B: ASSET_BASE + 'Xiaomi Vision GT_ חוויית העתיד החכמה.png'
 };
 
 const MODELS = {
