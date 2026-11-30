@@ -128,8 +128,9 @@ function closeVideo() {
   cleanupVideo();
   if (dlg && dlg.open) dlg.close();
 }
+// i = index into VIDEOS[k], or a video object {youtube, title, source?, duration?}
 function openVideo(k, i) {
-  const v = (VIDEOS[k] || [])[i];
+  const v = typeof i === 'object' ? i : (VIDEOS[k] || [])[i];
   if (!v) return;
   const yt = youtubeId(v.youtube);
   let dlg = document.getElementById('vlb');
@@ -150,7 +151,7 @@ function openVideo(k, i) {
   dlg.setAttribute('aria-label', 'וידאו: ' + v.title);
   dlg.innerHTML = `
     <div class="vlb-bar">
-      <div class="vlb-meta"><span>${esc(MODELS[k].name)} · ${esc(v.source)} · ${esc(v.duration)}</span><b>${esc(v.title)}</b></div>
+      <div class="vlb-meta"><span>${[MODELS[k].name, v.source, v.duration].filter(Boolean).map(esc).join(' · ')}</span><b>${esc(v.title)}</b></div>
       <div class="vlb-actions">
         ${yt ? `<a class="vlb-yt" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener">צפייה ב-YouTube</a>` : ''}
         <button class="vlb-close" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>סגירה</span></button>

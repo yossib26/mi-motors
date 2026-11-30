@@ -62,8 +62,9 @@ def build(site=''):
 
 def main():
     build('')
-    if (ROOT / 'v2' / 'model.html').exists():
-        build('v2/')
+    for site in ('v2/', 'v3/'):
+        if (ROOT / site / 'model.html').exists():
+            build(site)
 
 
 if __name__ == '__main__':

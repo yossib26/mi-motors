@@ -1,0 +1,129 @@
+/* =====================================================================
+   mi-motors v3 — full-width layout layer (based on the classic v1 design)
+   Loaded AFTER ../css/*.css. Removes the 1200px container: every section
+   spans 100% of the screen with a fluid side gutter, and components adapt
+   (more columns on wide screens, wide-screen aspect ratios, larger type).
+   Long-form text keeps a readable line length.
+   ===================================================================== */
+
+:root{
+  --max:none;
+  --gutter:clamp(16px,3.2vw,72px);
+}
+.wrap{max-width:none;padding-inline:var(--gutter)}
+@media (max-width:640px){ .wrap{padding-inline:16px} }
+
+/* All layout changes apply from 961px up; phones & tablets keep the proven v1 responsive layout (just full-width). */
+@media (min-width:961px){
+  /* ---------- Header ---------- */
+  .v3 .nav{gap:clamp(24px,3vw,56px)}
+  .v3 .menu{gap:clamp(18px,2vw,36px)}
+
+  /* ---------- Homepage ---------- */
+  /* video hero: fills the first screen */
+  .v3 .hero-video{min-height:clamp(480px,min(56.25vw,calc(100vh - 64px)),1080px)}
+  .v3 .hv-content{padding-block:0 clamp(56px,7vh,110px)}
+  .v3 .hero-video h1{font-size:clamp(34px,5vw,96px)}
+  .v3 .hero-video p.sub{max-width:min(720px,60vw);font-size:clamp(16px,1.4vw,26px)}
+  .v3 .title{margin-bottom:clamp(32px,3vw,56px)}
+  .v3 .title h2{font-size:clamp(28px,2.6vw,52px)}
+  .v3 #models,.v3 #news,.v3 #road-tests,.v3 #eco{padding-block:clamp(56px,6vw,120px)}
+  .v3 .features{padding-bottom:clamp(56px,6vw,120px)}
+  /* models carousel: all four fit across the full width */
+  .v3 .models .track{grid-auto-columns:calc((100% - 3*clamp(16px,1.6vw,32px))/4);gap:clamp(16px,1.6vw,32px)}
+  .v3 .model span{font-size:clamp(16px,1.1vw,20px)}
+  /* gallery: wider (shorter) proportions on wide screens so it doesn't get too tall */
+  @media (min-width:1400px){ .v3 .gallery{aspect-ratio:1000/430;gap:clamp(22px,1.6vw,32px)} }
+  @media (min-width:2000px){ .v3 .gallery{aspect-ratio:1000/380} }
+  .v3 .gallery-cap strong{font-size:clamp(20px,1.4vw,26px)}
+  /* news cards, tiles, features */
+  .v3 .cards{gap:clamp(20px,1.8vw,36px)}
+  .v3 .card h3{font-size:clamp(19px,1.2vw,24px)}
+  .v3 .card p{font-size:clamp(14.5px,.9vw,17px)}
+  .v3 .tiles{gap:clamp(14px,1.4vw,28px)}
+  .v3 .tile{min-height:clamp(250px,19vw,420px)}
+  .v3 .tile h3{font-size:clamp(24px,1.6vw,32px)}
+  .v3 .feat{padding:clamp(22px,2vw,40px) 0}
+  .v3 .feat svg{width:clamp(34px,2.2vw,46px);height:clamp(34px,2.2vw,46px)}
+  .v3 .feat b{font-size:clamp(16px,1.1vw,20px)}
+  .v3 .road-grid{gap:clamp(20px,1.6vw,32px)}
+  .v3 .foot{gap:clamp(32px,4vw,96px)}
+
+  /* ---------- News ---------- */
+  .v3 .news-hero{padding-block:clamp(48px,4vw,80px) clamp(40px,3vw,64px)}
+  .v3 .ngrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(24px,1.8vw,36px)}
+  .v3 .featured{grid-template-columns:1.5fr 1fr;gap:clamp(36px,3vw,64px);padding:clamp(18px,1.4vw,28px)}
+  .v3 .featured h2{font-size:clamp(22px,2vw,40px)}
+  .v3 .featured p{font-size:clamp(16.5px,1vw,19px);max-width:70ch}
+  .v3 .mroad-grid{gap:clamp(18px,1.4vw,28px)}
+
+  /* ---------- Article: full-width layout, readable text column ---------- */
+  .v3 .art-top h1{max-width:min(1200px,80vw);font-size:clamp(28px,3vw,58px)}
+  .v3 .art-layout{grid-template-columns:minmax(0,1fr) clamp(320px,24vw,460px);gap:clamp(40px,4vw,96px)}
+  .v3 .art-body{max-width:min(100%,78ch);font-size:clamp(17px,1vw,19px)}
+
+  /* ---------- Model page ---------- */
+  .v3 .mhero-in{grid-template-columns:1fr 1.4fr;gap:clamp(40px,4vw,96px)}
+  .v3 .mhero-text h1{font-size:clamp(38px,4.6vw,96px)}
+  .v3 .intro{max-width:min(680px,100%);font-size:clamp(17px,1vw,19px)}
+  .v3 .key-stats{margin-top:clamp(40px,3vw,64px)}
+  @media (min-width:1400px){ .v3 .gal-main{aspect-ratio:21/9} }
+  .v3 .gal-thumbs{grid-template-columns:repeat(5,minmax(0,240px));gap:clamp(10px,1vw,18px)}
+  .v3 .vid-list{gap:clamp(16px,1.4vw,28px)}
+  .v3 .price-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,1.6vw,32px)}
+  .v3 .form-wrap{grid-template-columns:1fr 1.6fr;gap:clamp(40px,4vw,96px)}
+  .v3 .sec-head h2{font-size:clamp(26px,2.4vw,46px)}
+  .v3 .spec-table{font-size:clamp(15px,.95vw,17px)}
+
+  /* ---------- Compare ---------- */
+  .v3 .cmp-img{max-width:none}
+  .v3 .cmp-table tbody th[scope=row],.v3 .cmp-corner{width:clamp(200px,14vw,280px)}
+  .v3 .cmp-table{min-width:calc(clamp(200px,14vw,280px) + var(--cols) * 200px)}
+  .v3 .cmp-name{font-size:clamp(19px,1.3vw,24px)}
+  .v3 .cmp-num{font-size:clamp(18px,1.2vw,22px)}
+
+  /* ---------- Content pages ---------- */
+  .v3 .p-hero{padding-block:clamp(56px,5vw,110px) clamp(72px,6vw,130px)}
+  .v3 .p-hero-in{grid-template-columns:1fr 1.25fr;gap:clamp(56px,5vw,120px)}
+  .v3 .p-hero h1{font-size:clamp(36px,4.4vw,92px)}
+  .v3 .p-hero .lead{max-width:min(720px,100%);font-size:clamp(17px,1.2vw,22px)}
+  .v3 .p-stats{padding-block:0 clamp(56px,4vw,96px)}
+  .v3 .p-stats-in>div{padding:clamp(22px,1.8vw,36px) clamp(26px,2vw,40px)}
+  .v3 .p-stats dd b{font-size:clamp(28px,2.8vw,56px)}
+  .v3 .p-sec{padding-block:clamp(56px,6vw,130px)}
+  .v3 .p-cta-sec{padding-block:0 clamp(56px,6vw,130px)}
+  .v3 .p-head{max-width:min(960px,100%);margin-bottom:clamp(40px,3vw,64px)}
+  .v3 .p-head h2,.v3 .p-split-text h2,.v3 .p-show-cap h2{font-size:clamp(28px,3vw,60px)}
+  .v3 .p-head p,.v3 .p-split-text p{font-size:clamp(17px,1.15vw,21px)}
+  .v3 .p-split{grid-template-columns:1fr 1.3fr;gap:clamp(48px,5vw,128px)}
+  .v3 .p-split-text{max-width:760px}
+  .v3 .p-cards{gap:clamp(18px,1.6vw,32px)}
+  .v3 .p-card{padding:clamp(28px,2vw,40px)}
+  .v3 .p-card h3{font-size:clamp(20px,1.3vw,26px)}
+  .v3 .p-card p{font-size:clamp(15.5px,1vw,18px)}
+  @media (min-width:1600px){ .v3 .p-cards.cols-3{grid-template-columns:repeat(3,1fr)} }
+  .v3 .p-prods{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(18px,1.4vw,28px)}
+  /* even rows: 6 products -> 3 per row (6 on very wide screens), 8 -> 4 per row */
+  .v3 .p-prods[data-n="6"]{grid-template-columns:repeat(3,1fr)}
+  .v3 .p-prods[data-n="8"]{grid-template-columns:repeat(4,1fr)}
+  @media (min-width:1600px){ .v3 .p-prods[data-n="6"]{grid-template-columns:repeat(6,1fr)} }
+  @media (min-width:1400px){ .v3 .p-show-img{aspect-ratio:24/9} }
+  .v3 .p-show-cap{width:min(720px,50%);padding:clamp(32px,4vw,88px)}
+  .v3 .p-show-cap p{font-size:clamp(17px,1.15vw,21px)}
+  .v3 .p-show-specs b{font-size:clamp(30px,2.4vw,48px)}
+  .v3 .p-timeline{gap:clamp(18px,2vw,48px)}
+  .v3 .p-timeline h3{font-size:clamp(19px,1.3vw,26px)}
+  .v3 .p-quote{max-width:min(1200px,100%)}
+  .v3 .p-quote blockquote{font-size:clamp(21px,2.2vw,42px)}
+  /* FAQ: heading beside the questions on wide screens */
+  .v3 .p-faq-wrap{max-width:none}
+  @media (min-width:1100px){
+    .v3 .p-faq-wrap{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:clamp(40px,5vw,120px);align-items:start}
+    .v3 .p-faq-wrap .p-head{position:sticky;top:96px}
+  }
+  .v3 .p-faq summary{font-size:clamp(17px,1.1vw,20px)}
+  .v3 .p-contact{grid-template-columns:1fr 1.4fr;gap:clamp(48px,5vw,120px)}
+  .v3 .p-cta{padding:clamp(40px,3.4vw,80px) clamp(32px,4vw,96px)}
+  .v3 .p-cta h2{font-size:clamp(26px,2.6vw,52px)}
+  .v3 .p-cta p{font-size:clamp(17px,1.1vw,21px)}
+}

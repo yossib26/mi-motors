@@ -63,7 +63,7 @@ if (document.getElementById('slides')) {
   document.getElementById('hvPlay').onclick = () => {
     const wasPaused = paused;
     if (!wasPaused) cmd('pauseVideo');
-    openVideo('su7', 0);
+    openVideo('su7', {youtube: id, title: 'Xiaomi SU7 — הסרטון המלא', source: 'YouTube'});
     const dlg = document.getElementById('vlb');
     if (dlg) dlg.addEventListener('close', () => { if (!wasPaused) cmd('playVideo'); }, {once: true});
   };

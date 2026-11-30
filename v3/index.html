@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>mi-motors | רכבים חשמליים חכמים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=20261130-8">
+<link rel="stylesheet" href="css/v3.css?v=20261130-3">
+</head>
+<body class="v3">
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="mi-motors – לדף הבית"><svg class="logo-svg" viewBox="1 5 197 34" aria-hidden="true" focusable="false" style="direction:ltr"><g transform="skewX(-16) translate(12 0)" fill="var(--l-acc,#ff6900)"><rect x="0" y="24" width="7" height="14" rx="2" opacity=".45"/><rect x="10" y="15" width="7" height="23" rx="2" opacity=".72"/><rect x="20" y="6" width="7" height="32" rx="2"/></g><text x="40" y="37" font-family="Heebo, 'Segoe UI', Arial, sans-serif" font-size="34" letter-spacing="-0.5"><tspan font-weight="800" fill="var(--l-ink,#111418)">mi</tspan><tspan font-weight="800" fill="var(--l-acc,#ff6900)">-</tspan><tspan font-weight="500" fill="var(--l-ink,#111418)">motors</tspan></text></svg></a>
+    <nav class="menu" id="menu">
+      <a href="products.html">מוצרי שיאומי</a>
+      <div class="has-sub">
+        <a href="#models" aria-haspopup="true">רכב חכם<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="submenu" aria-label="דגמי רכבים">
+          <a href="auto/su7/" data-model="su7"><span class="crop sub-thumb" style="--x:538;--y:670;--w:186;--h:76"></span><span class="sub-text"><b>Xiaomi SU7</b><small>סדאן ספורט חשמלית</small></span></a>
+          <a href="auto/su7ultra/" data-model="su7ultra"><span class="crop sub-thumb" style="--x:318;--y:670;--w:186;--h:76"></span><span class="sub-text"><b>Xiaomi SU7 Ultra</b><small>גרסת הביצועים</small></span></a>
+          <a href="auto/skynomad/" data-model="skynomad"><span class="crop sub-thumb" style="--x:760;--y:668;--w:186;--h:76"></span><span class="sub-text"><b>Xiaomi SkyNomad</b><small>רכב שטח חכם</small></span></a>
+          <a href="auto/visiongt/" data-model="visiongt"><span class="crop sub-thumb" style="--x:88;--y:670;--w:186;--h:76"></span><span class="sub-text"><b>Xiaomi Vision GT</b><small>רכב קונספט</small></span></a>
+          <a href="compare.html" class="sub-cmp"><span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></svg></span><span class="sub-text"><b>השוואת דגמים</b><small>מחיר, ביצועים, טווח ואבזור</small></span></a>
+          <a href="#models" class="sub-all">לכל הדגמים</a>
+        </div>
+      </div>
+      <a href="smart-home.html">בית חכם</a>
+      <a href="about.html">אודות</a>
+      <a href="technology.html">טכנולוגיה וחדשנות</a>
+      <a href="news.html">בלוג וחדשות</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" aria-label="חיפוש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn burger" id="burger" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<!-- Background video: Xiaomi SU7 (YouTube, muted loop). The src is set by js/main.js — skipped when the user prefers reduced motion. -->
+<section class="hero hero-video" aria-label="Xiaomi SU7">
+  <div class="hv-media" aria-hidden="true">
+    <div class="slot hv-poster" id="hvPoster"></div>
+    <iframe class="hv-frame" id="hvFrame" data-yt="ueEtzLhdePg" title="Xiaomi SU7 — סרטון רקע" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
+    <div class="hv-shade"></div>
+  </div>
+  <div class="wrap hv-content">
+    <div class="brandline"><span>XIAOMI</span><span class="sep" style="background:#fff"></span><span class="vision">SU7</span></div>
+    <h1>הספורט החשמלי החכם</h1>
+    <p class="sub">ביצועים מרשימים, טווח ארוך וחוויית נהיגה מחוברת</p>
+    <div class="hv-ctas">
+      <button type="button" class="btn btn-accent-hero" id="hvPlay"><span class="hv-play-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>צפייה בסרטון המלא</button>
+      <a href="auto/su7/" class="btn btn-glass-hero">לעמוד הדגם <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+    </div>
+  </div>
+  <button type="button" class="hv-toggle" id="hvToggle" aria-pressed="false" aria-label="השהיית סרטון הרקע" hidden>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+  </button>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section id="models">
+  <div class="wrap">
+    <div class="title">
+      <h2>דגמי רכבים</h2>
+      <p>הכירו את סדרת הרכבים החכמים של Xiaomi</p>
+    </div>
+
+    <div class="models">
+      <button class="round" id="mPrev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="track" id="track">
+        <div class="model" data-key="skynomad" data-name="Xiaomi SkyNomad" data-desc="רכב שטח חכם עם מרחב ונוחות לכל הדרכים"><div class="crop" style="--x:760;--y:668;--w:186;--h:76"></div><span>Xiaomi SkyNomad</span><a class="model-link" href="auto/skynomad/">לעמוד הדגם <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+        <div class="model active" data-key="su7" data-name="Xiaomi SU7" data-desc="סדאן ספורט חשמלית — עיצוב, טכנולוגיה וביצועים"><div class="crop" style="--x:538;--y:670;--w:186;--h:76"></div><span>Xiaomi SU7</span><a class="model-link" href="auto/su7/">לעמוד הדגם <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+        <div class="model" data-key="su7ultra" data-name="Xiaomi SU7 Ultra" data-desc="גרסת הביצועים הקיצונית של ה-SU7"><div class="crop" style="--x:318;--y:670;--w:186;--h:76"></div><span>Xiaomi SU7 Ultra</span><a class="model-link" href="auto/su7ultra/">לעמוד הדגם <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+        <div class="model" data-key="visiongt" data-name="Xiaomi Vision GT" data-desc="רכב קונספט ש״עוצב על ידי הרוח״"><div class="crop" style="--x:88;--y:670;--w:186;--h:76"></div><span>Xiaomi Vision GT</span><a class="model-link" href="auto/visiongt/">לעמוד הדגם <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+      </div>
+      <button class="round" id="mNext" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+    </div>
+
+    <div class="gallery" id="gallery" aria-live="polite">
+      <div class="slot" data-slot="m"></div>
+      <div class="slot" data-slot="a"></div>
+      <div class="slot" data-slot="b"></div>
+      <div class="slot" data-slot="p"></div>
+      <div class="slot" data-slot="q"></div>
+    </div>
+    <div class="gallery-cap">
+      <div><strong id="mName">Xiaomi SU7</strong> &nbsp;·&nbsp; <span id="mDesc">סדאן ספורט חשמלית — עיצוב, טכנולוגיה וביצועים</span></div>
+      <div class="cap-btns">
+        <a href="compare.html" class="btn btn-line">השוואת דגמים</a>
+        <a href="auto/su7/" id="mLink" class="btn btn-dark">לעמוד הדגם <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="news" id="news" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="title start">
+      <h2>חדשות ועדכונים</h2>
+    </div>
+    <div class="cards">
+      <a href="article.html?id=epd-titan" class="card">
+        <div class="thumb"><div class="crop b" style="--x:686;--y:615;--w:305;--h:177"></div></div>
+        <time datetime="2026-11-14">14.11.2026</time>
+        <h3>סגנון Xiaomi Titan לשוק ה-SU7 החדשים וכן לרישום בינלאומי EPD</h3>
+        <p>מערכת EPD הבינלאומית העניקה ל-Xiaomi שני אישורי רישום במסגרת COP31 ...</p>
+      </a>
+      <a href="article.html?id=skynomad-launch" class="card">
+        <div class="thumb"><div class="crop b" style="--x:358;--y:615;--w:309;--h:177"></div></div>
+        <time datetime="2026-09-11">11.09.2026</time>
+        <h3>סדרת Xiaomi SkyNomad נחשפת: ארבעה דגמים חכמים, גמישים ומרווחים</h3>
+        <p>הסדרה כוללת את Xiaomi SkyNomad N70 Pro ועד N90 Max Studio מאובזר במיוחד ...</p>
+      </a>
+      <a href="article.html?id=ifa-europe" class="card">
+        <div class="thumb"><div class="crop b" style="--x:34;--y:615;--w:306;--h:177"></div></div>
+        <time datetime="2026-09-03">03.09.2026</time>
+        <h3>Xiaomi Auto נכנסת לשוק האירופי בשנת 2027: הרחבה על הסכם פעולה</h3>
+        <p>טקס החתימה שנערך במהלך תערוכת IFA בברלין פותח דרך לשני הצדדים ...</p>
+      </a>
+    </div>
+    <div class="center"><a href="news.html" class="btn btn-dark">לכל החדשות <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= ROAD TESTS (rendered by js/main.js from VIDEOS + NEWS) ================= -->
+<section class="road" id="road-tests" aria-labelledby="roadTitle">
+  <div class="wrap">
+    <div class="road-head">
+      <div>
+        <span class="road-kicker">וידאו</span>
+        <h2 id="roadTitle">מבחני דרכים</h2>
+        <p>מבחני כביש, שטח וביצועים לכל אחד מהדגמים</p>
+      </div>
+    </div>
+    <div class="road-grid" id="roadGrid"></div>
+    <div class="road-articles" id="roadArticles"></div>
+  </div>
+</section>
+
+<!-- ================= ECOSYSTEM ================= -->
+<section class="eco" id="eco">
+  <div class="wrap">
+    <div class="title">
+      <h2>אדם<span class="x">×</span>רכב<span class="x">×</span>בית חכם</h2>
+      <p>חוויית חיים חכמה וכוללת, המחברת בין האדם, הרכב והבית.</p>
+    </div>
+    <div class="tiles">
+      <a href="smart-home.html" class="tile t-home">
+        <div class="head"><h3>בית חכם</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div>
+        <div class="crop b" style="--x:683;--y:1232;--w:318;--h:162"></div>
+      </a>
+      <a href="#models" class="tile t-car">
+        <div class="head"><h3>רכב חכם</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div>
+        <div class="crop b" style="--x:354;--y:1232;--w:319;--h:162"></div>
+      </a>
+      <a href="lifestyle.html" class="tile t-life">
+        <div class="head"><h3>לביש ולייף סטייל</h3><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></span></div>
+        <div class="crop b" style="--x:25;--y:1232;--w:319;--h:162"></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features eco" style="padding-top:0">
+  <div class="wrap">
+    <div class="feat">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+        <b>טכנולוגיה מתקדמת</b><span>לחוויית נהיגה חכמה</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4a1 1 0 0 1-1 1h-1M3 13v4a1 1 0 0 0 1 1h1M3 13h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>
+        <b>ביצועים מרשימים</b><span>לטווח ארוך</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        <b>חיבור חכם</b><span>לעולם הבית</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>
+        <b>עיצוב חדשני</b><span>ונוחות מקסימלית</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="logo" aria-label="mi-motors – לדף הבית"><svg class="logo-svg" viewBox="1 5 197 34" aria-hidden="true" focusable="false" style="direction:ltr"><g transform="skewX(-16) translate(12 0)" fill="var(--l-acc,#ff6900)"><rect x="0" y="24" width="7" height="14" rx="2" opacity=".45"/><rect x="10" y="15" width="7" height="23" rx="2" opacity=".72"/><rect x="20" y="6" width="7" height="32" rx="2"/></g><text x="40" y="37" font-family="Heebo, 'Segoe UI', Arial, sans-serif" font-size="34" letter-spacing="-0.5"><tspan font-weight="800" fill="var(--l-ink,#111418)">mi</tspan><tspan font-weight="800" fill="var(--l-acc,#ff6900)">-</tspan><tspan font-weight="500" fill="var(--l-ink,#111418)">motors</tspan></text></svg></a>
+        <p style="margin:0;max-width:320px">חוויית חיים חכמה המחברת בין האדם, הרכב והבית.</p>
+        <div class="social">
+          <span>עקבו אחרינו</span>
+          <div class="social-links">
+          <a href="#" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.73 5.73 0 0 0-.8-.06 5.68 5.68 0 0 0-5.68 5.69A5.68 5.68 0 0 0 9.86 21a5.68 5.68 0 0 0 5.68-5.68V9.01a7.34 7.34 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48z"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg></a>
+          <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div><h4>רכבים</h4><ul><li><a href="auto/su7/">Xiaomi SU7</a></li><li><a href="auto/su7ultra/">Xiaomi SU7 Ultra</a></li><li><a href="auto/skynomad/">Xiaomi SkyNomad</a></li><li><a href="auto/visiongt/">Xiaomi Vision GT</a></li><li><a href="compare.html">השוואת דגמים</a></li></ul></div>
+      <div><h4>מוצרים</h4><ul><li><a href="smart-home.html">בית חכם</a></li><li><a href="lifestyle.html">לביש ולייף סטייל</a></li><li><a href="products.html">מוצרי שיאומי</a></li></ul></div>
+      <div><h4>שירות</h4><ul><li><a href="contact.html">צור קשר</a></li><li><a href="service.html">אחריות ושירות</a></li><li><a href="about.html">אודות</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 mi-motors.co.il. כל הזכויות שמורות.</span> · <a href="../index.html">לגרסה הקלאסית</a> · <a href="../v2/index.html">לגרסה הכהה (v2)</a></div>
+  </div>
+</footer>
+
+<script>window.ASSET_BASE = '../';</script>
+<script src="../js/common.js?v=20261130-8"></script>
+<script src="../js/models-data.js?v=20261130-8"></script>
+<script src="../js/news-data.js?v=20261130-8"></script>
+<script src="../js/main.js?v=20261130-8"></script>
+</body>
+</html>

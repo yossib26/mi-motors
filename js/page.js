@@ -190,7 +190,7 @@ const R = {
   <section class="p-sec${s.alt ? ' alt' : ''}">
     <div class="wrap">
       ${head(s)}
-      <div class="p-prods">
+      <div class="p-prods" data-n="${s.items.length}">
         ${s.items.map(p => `
         <article class="p-prod">
           ${imgHtml(p.img, 'p-prod-img')}

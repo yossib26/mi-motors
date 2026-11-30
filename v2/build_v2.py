@@ -149,7 +149,7 @@ def build_index(html):
 
 
 def main():
-    version = '20261130-6'
+    version = '20261130-7'
     OUT.mkdir(exist_ok=True)
     for name in PAGES:
         html = (ROOT / name).read_text(encoding='utf-8')

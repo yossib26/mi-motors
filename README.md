@@ -47,6 +47,18 @@ python v2/build_v2.py
 ```
 This also rebuilds `v2/auto/<key>/`. Open at http://localhost:8000/v2/
 
+## v3 — full-width layout (`v3/`)
+The classic v1 design stretched to **100% of the screen width**: no 1200px container, a fluid side gutter,
+and components adapted for wide screens (more columns, wide-screen aspect ratios for galleries/showcases,
+fluid type, FAQ beside its heading, even product rows). Long-form text keeps a readable line length.
+Phones/tablets keep the v1 responsive layout. Shares all content, data and JS; only adds `v3/css/v3.css`.
+
+Generated from the main pages — after changing a main page, rebuild:
+```
+python v3/build_v3.py
+```
+(also rebuilds `v3/auto/<key>/`). Open at http://localhost:8000/v3/
+
 ## Run locally
 Any static server works, e.g.:
 ```
