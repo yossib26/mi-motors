@@ -15,7 +15,7 @@ function go(i, user) {
   // "More details" leads to the page of the car shown on the current slide
   const s = slides[cur], heroLink = document.getElementById('heroLink');
   if (heroLink && s.dataset.model) {
-    heroLink.href = 'model.html?model=' + s.dataset.model;
+    heroLink.href = modelUrl(s.dataset.model);
     heroLink.setAttribute('aria-label', 'לפרטים נוספים על ' + s.dataset.name);
   }
   if (user) restart();
@@ -38,7 +38,7 @@ track.querySelectorAll('.model').forEach(m => m.onclick = () => {
   document.getElementById('mName').textContent = m.dataset.name;
   document.getElementById('mDesc').textContent = m.dataset.desc;
   showGallery(m.dataset.key, true);
-  document.getElementById('mLink').href = 'model.html?model=' + m.dataset.key;
+  document.getElementById('mLink').href = modelUrl(m.dataset.key);
 });
 
 // ---- Model galleries ----

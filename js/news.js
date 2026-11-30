@@ -78,7 +78,7 @@ function roadStrip(key) {
     <div class="mroad">
       <div class="mroad-head">
         <h3><span class="mroad-icon">${ROAD_PLAY}</span>מבחני דרכים — ${esc(shortName(key))}</h3>
-        <a class="more" href="model.html?model=${key}&video=0">לכל הסרטונים בעמוד הדגם ${ARROW}</a>
+        <a class="more" href="${modelUrl(key, '?video=0')}">לכל הסרטונים בעמוד הדגם ${ARROW}</a>
       </div>
       <div class="mroad-grid">${vids.map((_, i) => roadCard(key, i, false)).join('')}</div>
     </div>`;

@@ -6,6 +6,10 @@
 //   null                                     -> "image coming soon" placeholder
 // Pages in a sub-folder (e.g. v2/) set window.ASSET_BASE = '../' before loading this file.
 const ASSET_BASE = window.ASSET_BASE || '';
+// Pages below the site root (auto/<model>/) set window.PAGE_BASE = '../../' so generated links resolve.
+const PAGE_BASE = window.PAGE_BASE || '';
+// Model page URL: auto/<key>/  (e.g. mi-motors.co.il/auto/su7/)
+const modelUrl = (k, q = '') => `${PAGE_BASE}auto/${k}/${q}`;
 const SRC = {
   A: ASSET_BASE + 'Xiaomi Smart Cars Homepage Mockup.png',
   B: ASSET_BASE + 'Xiaomi Vision GT_ חוויית העתיד החכמה.png'
@@ -52,7 +56,7 @@ function formatDate(iso) {
 // ---- News helpers (used by news.html and article.html; need news-data.js) ----
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shortName = key => MODELS[key].name.replace('Xiaomi ', '');
-const articleUrl = id => `article.html?id=${encodeURIComponent(id)}`;
+const articleUrl = id => `${PAGE_BASE}article.html?id=${encodeURIComponent(id)}`;
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>';
 
 function newsCard(n) {
@@ -88,7 +92,7 @@ const ROAD_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="curre
 function roadCard(k, i, showModel = true) {
   const v = VIDEOS[k][i];
   return `
-    <a class="road-card" data-k="${k}" data-i="${i}" href="model.html?model=${k}&video=${i}">
+    <a class="road-card" data-k="${k}" data-i="${i}" href="${modelUrl(k, '?video=' + i)}">
       <span class="road-thumb">
         <span class="slot" data-road="${k}:${i}"></span>
         <span class="road-play">${ROAD_PLAY}</span>
@@ -100,8 +104,8 @@ function roadCard(k, i, showModel = true) {
 }
 
 // ---- Models dropdown: highlight the model page we're on ----
-if (/model\.html$/.test(location.pathname)) {
-  const cur = new URLSearchParams(location.search).get('model');
+{
+  const cur = window.MODEL_KEY || (/model\.html$/.test(location.pathname) ? new URLSearchParams(location.search).get('model') : null);
   document.querySelectorAll('.submenu a[data-model]').forEach(a => a.classList.toggle('current', a.dataset.model === cur));
 }
 

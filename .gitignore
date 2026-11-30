@@ -12,3 +12,4 @@ _measure*.html
 # Dependencies / builds (if added later)
 node_modules/
 dist/
+__pycache__/

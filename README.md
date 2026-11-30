@@ -6,7 +6,8 @@ Static website (HTML / CSS / vanilla JS, RTL Hebrew) for mi-motors — smart ele
 | Page | Description |
 |---|---|
 | `index.html` | Homepage — hero carousel, models carousel + gallery, news, road tests |
-| `model.html?model=<key>` | Model page — gallery & road-test videos, performance, consumption, specs, prices, test-drive form |
+| `auto/<key>/` | Model page — e.g. `mi-motors.co.il/auto/su7/` — gallery & road-test videos, performance, consumption, specs, prices, test-drive form. `?video=N` opens a road-test video |
+| `model.html` | Model page template (old `model.html?model=<key>` links redirect to `auto/<key>/`) |
 | `news.html` | All articles, filtered by model, with search |
 | `article.html?id=<id>` | Single article |
 | `logos/` | Logo options (option 1 "Velocity" was chosen) |
@@ -21,6 +22,14 @@ All content is data-driven — edit these files, not the page code:
 > Note: current figures, prices, articles and videos are **placeholder (dummy) data**.
 > Images are temporary crops from the two mockup PNGs until real assets are added.
 
+## Model URLs (`auto/<key>/`)
+Every model has its own folder page, generated from the `model.html` template
+(per-model title, description and canonical URL). After changing `model.html`, rebuild:
+```
+python build_auto.py
+```
+(`python v2/build_v2.py` also runs it, for both `auto/` and `v2/auto/`.)
+
 ## v2 — dark hi-tech design (`v2/`)
 A second version of the site with a modern dark design. It shares **all content, data and JS**
 with the main site (`../js/*.js`) and only adds:
@@ -32,7 +41,7 @@ The v2 pages are **generated** from the main pages — after changing a main pag
 ```
 python v2/build_v2.py
 ```
-Open at http://localhost:8000/v2/
+This also rebuilds `v2/auto/<key>/`. Open at http://localhost:8000/v2/
 
 ## Run locally
 Any static server works, e.g.:

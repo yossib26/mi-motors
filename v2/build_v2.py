@@ -47,11 +47,11 @@ def common(html, version):
     html = html[:m.start()] + f'<body class="{cls}">' + html[m.end():]
     # header: test-drive CTA before the burger
     html = html.replace('<button class="icon-btn burger"',
-                        '<a href="model.html?model=su7#test-drive" class="btn btn-glow btn-sm hdr-cta">נסיעת מבחן</a>\n'
+                        '<a href="auto/su7/#test-drive" class="btn btn-glow btn-sm hdr-cta">נסיעת מבחן</a>\n'
                         '      <button class="icon-btn burger"', 1)
     # footer: model links (some pages still had "#") + link back to the classic site
     for key, name in [('su7', 'Xiaomi SU7'), ('su7ultra', 'Xiaomi SU7 Ultra'), ('skynomad', 'Xiaomi SkyNomad'), ('visiongt', 'Xiaomi Vision GT')]:
-        html = html.replace(f'<li><a href="#">{name}</a></li>', f'<li><a href="model.html?model={key}">{name}</a></li>')
+        html = html.replace(f'<li><a href="#">{name}</a></li>', f'<li><a href="auto/{key}/">{name}</a></li>')
     html = html.replace('<div class="copy">© 2026 mi-motors.co.il. כל הזכויות שמורות.</div>',
                         '<div class="copy"><span>© 2026 mi-motors.co.il. כל הזכויות שמורות.</span>'
                         '<a href="../index.html" class="classic-link">לגרסה הקלאסית של האתר</a></div>')
@@ -101,7 +101,7 @@ HERO = f'''<!-- ================= HERO (v2) ================= -->
         <button class="arrow prev" id="prev" aria-label="הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
         <div class="dots" id="dots"></div>
         <button class="arrow next" id="next" aria-label="הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
-        <a href="model.html?model=visiongt" id="heroLink" class="btn btn-glow btn-sm">לעמוד הדגם {ARROW}</a>
+        <a href="auto/visiongt/" id="heroLink" class="btn btn-glow btn-sm">לעמוד הדגם {ARROW}</a>
       </div>
     </div>
   </div>
@@ -121,7 +121,7 @@ CTA_BAND = f'''<!-- ================= CTA BAND ================= -->
       <h2>מוכנים להרגיש את זה מאחורי ההגה?</h2>
       <p>קבעו נסיעת מבחן באחד ממרכזי החוויה שלנו — תל אביב, חיפה, ירושלים ובאר שבע.</p>
     </div>
-    <a href="model.html?model=su7#test-drive" class="btn btn-glow btn-lg">הזמנת נסיעת מבחן {ARROW}</a>
+    <a href="auto/su7/#test-drive" class="btn btn-glow btn-lg">הזמנת נסיעת מבחן {ARROW}</a>
   </div>
 </section>
 
@@ -159,6 +159,11 @@ def main():
         assert 'window.ASSET_BASE' in html and 'css/v2.css' in html and 'hdr-cta' in html, name
         (OUT / name).write_text(html, encoding='utf-8')
         print('built v2/' + name)
+    # per-model URLs: v2/auto/<key>/ (and auto/<key>/ for the main site)
+    import sys
+    sys.path.insert(0, str(ROOT))
+    import build_auto
+    build_auto.main()
 
 
 if __name__ == '__main__':
