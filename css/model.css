@@ -193,4 +193,5 @@ html{scroll-padding-top:136px}
   .tile-stat{padding:16px}
   .lead-form{grid-template-columns:1fr;padding:20px}
   .spec-table th,.spec-table td{padding:11px 14px}
+  .sec-head .more{font-size:14px;gap:6px}
 }

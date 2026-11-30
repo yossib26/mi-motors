@@ -5,11 +5,13 @@ Static website (HTML / CSS / vanilla JS, RTL Hebrew) for mi-motors — smart ele
 ## Pages
 | Page | Description |
 |---|---|
-| `index.html` | Homepage — hero carousel, models carousel + gallery, news, road tests |
+| `index.html` | Homepage — Xiaomi SU7 background-video hero (v2 keeps its own carousel hero), models carousel + gallery, news, road tests |
 | `auto/<key>/` | Model page — e.g. `mi-motors.co.il/auto/su7/` — gallery & road-test videos, performance, consumption, specs, prices, test-drive form. `?video=N` opens a road-test video |
 | `model.html` | Model page template (old `model.html?model=<key>` links redirect to `auto/<key>/`) |
+| `compare.html[?models=su7:pro,skynomad]` | Model comparison — choose models & trims; price, performance, range/charging, dimensions, equipment; best value highlighted |
 | `news.html` | All articles, filtered by model, with search |
 | `article.html?id=<id>` | Single article |
+| `technology.html`, `smart-home.html`, `products.html`, `lifestyle.html`, `about.html`, `service.html`, `contact.html` | Content pages (marketing layout, dummy copy & generated art) — rendered by `js/page.js` from `js/pages-data.js` |
 | `logos/` | Logo options (option 1 "Velocity" was chosen) |
 
 Model keys: `su7`, `su7ultra`, `skynomad`, `visiongt`.
@@ -18,6 +20,8 @@ Model keys: `su7`, `su7ultra`, `skynomad`, `visiongt`.
 All content is data-driven — edit these files, not the page code:
 - `js/models-data.js` — galleries, road-test videos (`VIDEOS`), trims, prices, specs
 - `js/news-data.js` — articles and article body text
+- `js/pages-data.js` — content pages (sections: hero, stats, split, cards, showcase, products, timeline, quote, faq, contact, cta).
+  Dummy images are generated SVG "product shots" (`{art:{icon, theme, label, chips}}`) — replace with real photos (`'images/...jpg'`) when available
 
 > Note: current figures, prices, articles and videos are **placeholder (dummy) data**.
 > Images are temporary crops from the two mockup PNGs until real assets are added.

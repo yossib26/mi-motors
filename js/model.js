@@ -196,7 +196,7 @@ function specsHtml() {
   return `
   <section id="specs" class="msec alt">
     <div class="wrap">
-      <div class="sec-head"><h2>מפרט טכני</h2></div>
+      <div class="sec-head"><h2>מפרט טכני</h2><a class="btn btn-light-outline btn-sm cmp-link" href="${PAGE_BASE}compare.html?models=${[key, ...Object.keys(MODEL_DATA).filter(k => k !== key)].join(',')}">השוואה לדגמים אחרים</a></div>
       <div class="spec-wrap">
         <table class="spec-table">
           <thead><tr><th scope="col">מאפיין</th>${T.map(t => `<th scope="col">${esc(t.name)}</th>`).join('')}</tr></thead>

@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'v2'
-PAGES = ['index.html', 'news.html', 'article.html', 'model.html']
+PAGES = ["index.html", "news.html", "article.html", "model.html", "compare.html", "technology.html", "smart-home.html", "products.html", "lifestyle.html", "about.html", "service.html", "contact.html"]
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800'
          '&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">')
 ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
@@ -149,7 +149,7 @@ def build_index(html):
 
 
 def main():
-    version = '20261130-2'
+    version = '20261130-6'
     OUT.mkdir(exist_ok=True)
     for name in PAGES:
         html = (ROOT / name).read_text(encoding='utf-8')

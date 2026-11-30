@@ -52,6 +52,9 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .sub-text{display:grid;line-height:1.3}
 .sub-text b{font-weight:700;direction:ltr;text-align:right}
 .sub-text small{color:var(--muted);font-size:13px;font-weight:400}
+.sub-ico{width:92px;height:38px;flex:none;display:grid;place-items:center;border-radius:8px;background:#fff1e6;color:var(--orange)}
+.sub-ico svg{width:22px;height:22px}
+.sub-cmp .sub-text b{direction:rtl}
 .menu .submenu .sub-all{justify-content:center;margin-top:4px;padding:10px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;font-weight:700;color:var(--orange)}
 
 /* Model carousel: link to model page */
@@ -61,7 +64,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .model-link:hover{text-decoration:underline}
 
 .tools{display:flex;gap:18px;align-items:center;margin-inline-start:24px}
-.icon-btn{background:none;border:0;padding:4px;position:relative;color:var(--ink);display:grid;place-items:center}
+.icon-btn{background:none;border:0;padding:4px;min-width:40px;min-height:40px;border-radius:10px;position:relative;color:var(--ink);display:grid;place-items:center}
 .icon-btn svg{width:22px;height:22px}
 .badge{position:absolute;top:-4px;inset-inline-end:-6px;background:var(--orange);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding-inline:3px}
 .burger{display:none}
@@ -87,6 +90,42 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .slide.photo .bg{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;z-index:-1}
 .slide.photo .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%)}
 .slide.photo p.sub{color:#eef2f6}
+/* ---------- Video hero (v1 homepage): Xiaomi SU7 background video ---------- */
+.hero-video{display:flex;align-items:flex-end;min-height:clamp(480px,56vw,680px);background:#0b0f14;color:#fff}
+.hv-media{position:absolute;inset:0;overflow:hidden;container-type:size}
+.hero-video .hv-poster{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:#0b0f14}
+.hv-frame{position:absolute;top:50%;left:50%;border:0;pointer-events:none;opacity:0;transition:opacity 1s .4s;
+  width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.18)}
+.hero-video.is-ready .hv-frame{opacity:1}
+.hero-video.is-paused .hv-frame{opacity:0}
+.hv-shade{position:absolute;inset:0;background:
+  linear-gradient(0deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,.35) 45%,rgba(6,8,11,.15) 70%,rgba(6,8,11,.45) 100%),
+  linear-gradient(270deg,rgba(6,8,11,.55),transparent 60%)}
+.hv-content{position:relative;z-index:2;width:100%;padding-block:0 64px}
+.hero-video .brandline .sep{background:#fff}
+.hero-video .brandline{justify-content:flex-end}
+.hero-video h1{margin:16px 0 6px;font-size:clamp(34px,5.4vw,64px);color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero-video p.sub{color:rgba(255,255,255,.85);max-width:560px}
+.hv-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn-accent-hero{background:linear-gradient(100deg,#ff6a00,#ff8f1f);color:#fff;box-shadow:0 10px 30px -10px rgba(255,106,0,.8)}
+.btn-accent-hero:hover{transform:translateY(-1px)}
+.hv-play-ico{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center}
+.hv-play-ico svg{width:13px;height:13px;margin-inline-start:2px}
+.btn-glass-hero{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.btn-glass-hero:hover{background:rgba(255,255,255,.22)}
+.btn-glass-hero svg{width:18px;height:18px}
+.hv-toggle{position:absolute;z-index:3;bottom:24px;inset-inline-end:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(6,8,11,.45);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.hv-toggle:hover{background:rgba(6,8,11,.7)}
+.hv-toggle svg{width:18px;height:18px}
+.hv-toggle .i-play,.hero-video.is-paused .hv-toggle .i-pause{display:none}
+.hero-video.is-paused .hv-toggle .i-play{display:block}
+@media (max-width:640px){
+  .hero-video{min-height:560px}
+  .hv-content{padding-block:0 84px}
+  .hv-ctas{display:grid}
+  .hv-ctas .btn{justify-content:center}
+  .hv-toggle{bottom:20px;inset-inline-end:16px}
+}
 .hero-ctrl{position:absolute;inset-inline:0;bottom:28px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:18px}
 .dots{display:flex;gap:8px}
 .dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.55);padding:0}
@@ -145,6 +184,9 @@ section{padding-block:72px}
 .slot .ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:#9aa3ad;font-size:14px;border:2px dashed #dde2e8;border-radius:12px}
 .slot .ph svg{width:30px;height:30px}
 .gallery-cap{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted)}
+.cap-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
 .gallery-cap strong{color:var(--ink);font-size:20px;direction:ltr}
 
 /* ---------- News ---------- */
@@ -233,7 +275,7 @@ footer .logo-svg{height:28px}
 .menu.open .has-sub::after{display:none}
 .menu.open .submenu{position:static;width:auto;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-radius:0;padding:4px 0 8px;background:none}
 .menu.open .submenu a{border-bottom:0;padding:6px 8px}
-.menu.open .sub-thumb{width:72px}
+.menu.open .sub-thumb,.menu.open .sub-ico{width:72px}
 .menu.open .submenu .sub-all{border-top:0;justify-content:flex-start;padding:8px}
 
 /* ---------- Road tests (homepage) ---------- */
@@ -309,4 +351,5 @@ html.vlb-open{overflow:hidden}
 @media (max-width:640px){
   .gallery-cap{flex-direction:column;align-items:stretch;gap:12px}
   .gallery-cap .btn{justify-content:center;white-space:nowrap}
+  .cap-btns{display:grid;grid-template-columns:1fr 1fr}
 }

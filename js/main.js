@@ -1,30 +1,73 @@
-// ---- Hero carousel ----
-const slides = [...document.querySelectorAll('.slide')];
-const dotsBox = document.getElementById('dots');
-let cur = 0, timer;
-slides.forEach((_, i) => {
-  const b = document.createElement('button');
-  b.setAttribute('aria-label', 'שקופית ' + (i + 1));
-  b.onclick = () => go(i, true);
-  dotsBox.appendChild(b);
-});
-function go(i, user) {
-  cur = (i + slides.length) % slides.length;
-  slides.forEach((s, k) => s.classList.toggle('active', k === cur));
-  [...dotsBox.children].forEach((d, k) => d.classList.toggle('active', k === cur));
-  // "More details" leads to the page of the car shown on the current slide
-  const s = slides[cur], heroLink = document.getElementById('heroLink');
-  if (heroLink && s.dataset.model) {
-    heroLink.href = modelUrl(s.dataset.model);
-    heroLink.setAttribute('aria-label', 'לפרטים נוספים על ' + s.dataset.name);
+// ---- Hero carousel (v2 homepage; the v1 homepage uses the video hero below) ----
+if (document.getElementById('slides')) {
+  const slides = [...document.querySelectorAll('.slide')];
+  const dotsBox = document.getElementById('dots');
+  let cur = 0, timer;
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'שקופית ' + (i + 1));
+    b.onclick = () => go(i, true);
+    dotsBox.appendChild(b);
+  });
+  function go(i, user) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    [...dotsBox.children].forEach((d, k) => d.classList.toggle('active', k === cur));
+    // "More details" leads to the page of the car shown on the current slide
+    const s = slides[cur], heroLink = document.getElementById('heroLink');
+    if (heroLink && s.dataset.model) {
+      heroLink.href = modelUrl(s.dataset.model);
+      heroLink.setAttribute('aria-label', 'לפרטים נוספים על ' + s.dataset.name);
+    }
+    if (user) restart();
   }
-  if (user) restart();
+  function restart() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); }
+  // RTL: the right-side arrow is "previous", the left-side arrow is "next"
+  document.getElementById('prev').onclick = () => go(cur - 1, true);
+  document.getElementById('next').onclick = () => go(cur + 1, true);
+  go(0); restart();
 }
-function restart() { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); }
-// RTL: the right-side arrow is "previous", the left-side arrow is "next"
-document.getElementById('prev').onclick = () => go(cur - 1, true);
-document.getElementById('next').onclick = () => go(cur + 1, true);
-go(0); restart();
+
+// ---- Hero background video (v1 homepage): Xiaomi SU7, muted loop ----
+(() => {
+  const frame = document.getElementById('hvFrame');
+  if (!frame) return;
+  const id = frame.dataset.yt, toggle = document.getElementById('hvToggle');
+  // poster (cover-cropped SU7 photo) shown until the video plays / when it is paused
+  mockupsLoaded.then(() => fillSlot(document.getElementById('hvPoster'), GALLERIES.su7.m));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cmd = func => frame.contentWindow && frame.contentWindow.postMessage(JSON.stringify({event: 'command', func, args: ''}), '*');
+  let paused = reduce;
+  const setPaused = p => {
+    paused = p;
+    if (!frame.src && !p) frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=1`;
+    else cmd(p ? 'pauseVideo' : 'playVideo');
+    frame.closest('.hero-video').classList.toggle('is-paused', p);
+    toggle.setAttribute('aria-pressed', p);
+    toggle.setAttribute('aria-label', p ? 'הפעלת סרטון הרקע' : 'השהיית סרטון הרקע');
+  };
+  // Show the video only once YouTube reports it is playing (until then the SU7 poster image stays visible)
+  frame.addEventListener('load', () => { if (frame.src) frame.contentWindow.postMessage(JSON.stringify({event: 'listening', id: 'hv'}), '*'); });
+  window.addEventListener('message', e => {
+    if (e.source !== frame.contentWindow || typeof e.data !== 'string') return;
+    try {
+      const d = JSON.parse(e.data);
+      const state = d.event === 'onStateChange' ? d.info : (d.info && d.info.playerState);
+      if (state === 1) frame.closest('.hero-video').classList.add('is-ready');
+    } catch { /* not a player message */ }
+  });
+  toggle.hidden = false;
+  toggle.onclick = () => setPaused(!paused);
+  setPaused(paused);
+  // Full review with sound in the full-screen player; the background pauses meanwhile
+  document.getElementById('hvPlay').onclick = () => {
+    const wasPaused = paused;
+    if (!wasPaused) cmd('pauseVideo');
+    openVideo('su7', 0);
+    const dlg = document.getElementById('vlb');
+    if (dlg) dlg.addEventListener('close', () => { if (!wasPaused) cmd('playVideo'); }, {once: true});
+  };
+})();
 
 // ---- Models carousel ----
 const track = document.getElementById('track');
